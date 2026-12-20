@@ -47,6 +47,6 @@ Decisions and owner rules live in the auto-memory and docs/planning; this file i
 - Shell patterns: `pkill -f` with a literal pattern can kill the agent shell; use `qem[u]`-style patterns.
 - Python heredocs that write Kotlin/C: escape `\n` inside string literals (`\\n`), or they become real newlines.
 - Module manifest JSON is hand-formatted; edit it as text, then validate with `python3 -m json.tool`.
-- GoldenEye patches 0008-0012 are ours (quick select, instant pause, complexity/difficulty, switches, tank); PD 0004-0008.
+- GoldenEye patches 0008-0012 are ours (quick select, instant pause, complexity/difficulty, switches, tank); PD 0004-0009.
 - Commit and push master freely (the repo is public since 2026-11-17); ask before force-push, other repos, releases.
 - Never push the local `full-history` branch here: it holds the pre-launch history (private archive repo only).

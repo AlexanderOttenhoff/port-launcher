@@ -2,7 +2,7 @@
   "spec": 0,
   "id": "perfect-dark",
   "name": "Perfect Dark (PC port)",
-  "version": "port-dev+plm.10",
+  "version": "port-dev+plm.11",
   "family": "decomp-port",
   "maturity": "experimental",
   "upstream": { "repo": "https://github.com/fgsfdsfgs/perfect_dark", "commit": "@UPSTREAM_COMMIT@" },
