@@ -1,0 +1,32 @@
+From d0c9bdae43866b5f1293f003413e6d295feee021 Mon Sep 17 00:00:00 2001
+From: plm <plm@localhost>
+Date: Mon, 21 Dec 2026 09:28:29 +1100
+Subject: [PATCH] Android: steady aim leaves the FarSight's target locator
+ alone (lock-on turns the view itself)
+
+---
+ src/game/bondmove.c | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
+
+diff --git a/src/game/bondmove.c b/src/game/bondmove.c
+index 57ce94eaa..808dad26a 100644
+--- a/src/game/bondmove.c
++++ b/src/game/bondmove.c
+@@ -1410,7 +1410,13 @@ void bmoveProcessInput(bool allowc1x, bool allowc1y, bool allowc1buttons, bool i
+ 								movedata.cannaturalturn = movedata.cannaturalturn  || (movedata.freelookdx != 0.0f);
+ 							}
+ #ifdef __ANDROID__
+-							if (g_PlmSteadyAim && g_Vars.currentplayer->insightaimmode) {
++							// Not for the FarSight's target locator (secondary function, or strafe held while
++							// aiming): it turns the view itself towards the target via aimturn*speed and
++							// speedverta*, which natural turn/pitch would override, so lock-on couldn't track.
++							const bool farsightseek = bgunGetWeaponNum(HAND_RIGHT) == WEAPON_FARSIGHT
++								&& (g_Vars.currentplayer->hands[HAND_RIGHT].gset.weaponfunc == FUNC_SECONDARY
++									|| (c1buttons & (srmask | slmask)));
++							if (g_PlmSteadyAim && g_Vars.currentplayer->insightaimmode && !farsightseek) {
+ 								// Steady aim: the stick turns the view (scaled by the zoom, as always), the crosshair
+ 								// stays put (canmanualaim off falls through to the swivel code, scaled to 0 above).
+ 								movedata.cannaturalpitch = true;
+-- 
+2.56.1
+
